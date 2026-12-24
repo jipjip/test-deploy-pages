@@ -1,0 +1,10 @@
+sitemap: https://test-deploy.jipjip.com/sitemap-index.xml
+
+user-agent: GPTBot
+disallow: /
+user-agent: Google-Extended
+disallow: /
+user-agent: ClaudeBot
+disallow: /
+user-agent: *
+allow: /
