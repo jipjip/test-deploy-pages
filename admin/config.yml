@@ -1,0 +1,801 @@
+# Sveltia CMS (Decap CMS reads the same file). Test version for test-deploy.
+# Editorial workflow: drafts live on their own branch; only publishing changes main and deploys.
+# No YAML aliases, so Sveltia can edit this file in its own settings screen.
+# No defaults: the content schemas set them, so the CMS does not write them into every file.
+
+backend:
+  name: github
+  repo: jipjip/test-deploy
+  branch: main
+publish_mode: editorial_workflow
+media_folder: src/assets
+public_folder: /src/assets
+output:
+  omit_empty_optional_fields: true
+collections:
+- name: posts
+  label: Posts (Markdown)
+  label_singular: Post
+  folder: src/content/blog
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  sortable_fields:
+  - publishDate
+  - title
+  fields:
+  - name: title
+    label: Title
+  - name: titleLang
+    label: Title language
+    hint: Only when it is not the page's, such as nl
+    required: false
+  - name: description
+    label: Description
+    widget: text
+    hint: 'A sentence or two: in lists, the post''s header and search results'
+  - name: publishDate
+    label: Published on
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+  - name: dateModified
+    label: Updated on
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+    required: false
+  - name: tags
+    label: Topics
+    widget: list
+    required: false
+  - name: series
+    label: Series
+    required: false
+  - name: seriesPart
+    label: Part
+    widget: number
+    value_type: int
+    min: 1
+    required: false
+  - name: question
+    label: Question at the end
+    widget: object
+    required: false
+    fields:
+    - name: heading
+      label: Heading
+    - name: text
+      label: Text before the link
+    - name: linkLabel
+      label: Link text
+    - name: linkHref
+      label: Link
+  - name: draft
+    label: Draft
+    widget: boolean
+  - name: metaTitle
+    label: Title in search results
+    required: false
+  - name: body
+    label: Text
+    widget: markdown
+- name: posts-mdx
+  label: Posts (MDX, with components)
+  label_singular: Post
+  folder: src/content/blog
+  extension: mdx
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  sortable_fields:
+  - publishDate
+  - title
+  fields:
+  - name: title
+    label: Title
+  - name: titleLang
+    label: Title language
+    hint: Only when it is not the page's, such as nl
+    required: false
+  - name: description
+    label: Description
+    widget: text
+    hint: 'A sentence or two: in lists, the post''s header and search results'
+  - name: publishDate
+    label: Published on
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+  - name: dateModified
+    label: Updated on
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+    required: false
+  - name: tags
+    label: Topics
+    widget: list
+    required: false
+  - name: series
+    label: Series
+    required: false
+  - name: seriesPart
+    label: Part
+    widget: number
+    value_type: int
+    min: 1
+    required: false
+  - name: question
+    label: Question at the end
+    widget: object
+    required: false
+    fields:
+    - name: heading
+      label: Heading
+    - name: text
+      label: Text before the link
+    - name: linkLabel
+      label: Link text
+    - name: linkHref
+      label: Link
+  - name: draft
+    label: Draft
+    widget: boolean
+  - name: metaTitle
+    label: Title in search results
+    required: false
+  - name: body
+    label: Text
+    widget: markdown
+- name: pages
+  label: Pages
+  label_singular: Page
+  folder: src/content/pages
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  identifier_field: title
+  media_folder: ../../assets
+  public_folder: ../../assets
+  fields:
+  - name: title
+    label: Title
+    required: false
+  - name: metaTitle
+    label: Title in search results
+    required: false
+  - name: metaDescription
+    label: Description in search results
+    widget: text
+    required: false
+  - name: noindex
+    label: Keep out of search results
+    widget: boolean
+  - name: notice
+    label: Notice on this page
+    widget: object
+    required: false
+    fields:
+    - name: text
+      label: Text
+    - name: link
+      label: Link
+      widget: object
+      required: false
+      fields:
+      - name: label
+        label: Link text
+      - name: href
+        label: Link
+    - name: until
+      label: Until
+      widget: datetime
+      time_format: false
+      format: YYYY-MM-DD
+      required: false
+  - name: sections
+    label: Sections
+    widget: list
+    required: false
+    typeKey: type
+    types:
+    - name: page-head
+      label: Page head
+      widget: object
+      fields:
+      - name: align
+        label: Alignment
+        widget: select
+        options:
+        - start
+        - center
+      - name: heading
+        label: Title
+      - name: text
+        label: Lead under the title
+        widget: text
+        required: false
+      - name: note
+        label: Note in the margin
+        widget: text
+        required: false
+      - name: noteLink
+        label: Link in the margin
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Link text
+        - name: href
+          label: Link
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: intro
+      label: Intro
+      widget: object
+      fields:
+      - name: heading
+        label: The large line
+      - name: text
+        label: Text under it
+        widget: text
+        required: false
+      - name: portrait
+        label: Portrait in the margin
+        widget: object
+        required: false
+        fields:
+        - name: image
+          label: Photo
+          widget: image
+          hint: Square
+        - name: alt
+          label: What the photo shows
+      - name: noteLabel
+        label: Bold start of the note
+        required: false
+      - name: note
+        label: Note in the margin
+        widget: text
+        required: false
+      - name: noteLink
+        label: Link in the margin
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Link text
+        - name: href
+          label: Link
+      - name: button
+        label: Button
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Button text
+        - name: href
+          label: Link
+      - name: backdrop
+        label: Faint words behind
+        widget: boolean
+      - name: backdropText
+        label: Words behind
+        hint: If not the large line
+        required: false
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: proof
+      label: Proof band
+      widget: object
+      fields:
+      - name: align
+        label: Alignment
+        widget: select
+        options:
+        - start
+        - center
+      - name: heading
+        label: Label above the band
+      - name: logos
+        label: Logos
+        widget: list
+        required: false
+        fields:
+        - name: image
+          label: Logo
+          widget: image
+          hint: SVG or PNG
+          media_folder: ../../assets/logos
+          public_folder: ../../assets/logos
+        - name: alt
+          label: Company or publication name
+      - name: stats
+        label: Numbers
+        widget: list
+        required: false
+        max: 4
+        fields:
+        - name: value
+          label: Number
+          hint: Such as 12 or 90%
+        - name: label
+          label: What it counts
+      - name: testimonial
+        label: Testimonial
+        widget: relation
+        collection: testimonials
+        value_field: '{{slug}}'
+        search_fields:
+        - name
+        - company
+        display_fields:
+        - name
+        required: false
+      - name: quote
+        label: Quote typed here
+        widget: object
+        required: false
+        fields:
+        - name: text
+          label: Quote
+          widget: text
+        - name: name
+          label: Name
+        - name: role
+          label: Role and company
+          required: false
+      - name: link
+        label: Link
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Link text
+        - name: href
+          label: Link
+      - name: backdrop
+        label: Faint words behind
+        widget: boolean
+      - name: backdropText
+        label: Words behind
+        hint: If not the quote
+        required: false
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: ways-in
+      label: Ways in
+      widget: object
+      fields:
+      - name: heading
+        label: Label above the sentence
+      - name: sentence
+        label: Sentence with links
+        widget: richtext
+        minimal: true
+        buttons:
+        - link
+        editor_components: []
+        multiline: false
+      - name: note
+        label: Note in the margin
+        widget: text
+        required: false
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: faq
+      label: Questions and answers
+      widget: object
+      fields:
+      - name: heading
+        label: Label above the questions
+      - name: note
+        label: Note in the margin
+        widget: richtext
+        required: false
+        minimal: true
+        buttons:
+        - link
+        editor_components: []
+      - name: items
+        label: Questions
+        widget: list
+        min: 1
+        fields:
+        - name: question
+          label: Question
+        - name: answer
+          label: Answer
+          widget: richtext
+          minimal: true
+          buttons:
+          - link
+          editor_components: []
+          hint: A blank line starts a new paragraph
+        - name: open
+          label: Open when the page loads
+          widget: boolean
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: strengths
+      label: Strengths
+      widget: object
+      fields:
+      - name: layout
+        label: Look
+        widget: select
+        options:
+        - list
+        - band
+      - name: heading
+        label: Label
+      - name: items
+        label: Strengths
+        widget: list
+        min: 1
+        fields:
+        - name: term
+          label: Strength
+        - name: text
+          label: One line about it
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: call-to-action
+      label: Call to action
+      widget: object
+      fields:
+      - name: heading
+        label: Heading
+      - name: text
+        label: Text under the heading
+        widget: text
+        required: false
+      - name: button
+        label: Button
+        widget: object
+        fields:
+        - name: label
+          label: Button text
+        - name: href
+          label: Link
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: contact-form
+      label: Contact form
+      widget: object
+      fields:
+      - name: heading
+        label: Label above the form
+        required: false
+      - name: text
+        label: Text above the form
+        widget: richtext
+        required: false
+        minimal: true
+        buttons:
+        - link
+        editor_components: []
+      - name: intent
+        label: Form name, sent with the message
+        required: false
+        hint: Shows which page a message came from, such as work or mentoring
+      - name: options
+        label: Dropdown
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Question
+        - name: items
+          label: Choices
+          widget: list
+          min: 1
+      - name: messageLabel
+        label: Label of the message field
+        required: false
+      - name: noteHeading
+        label: Heading of the margin note
+        required: false
+      - name: note
+        label: Margin note
+        widget: list
+        required: false
+        hint: One line per item
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: projects
+      label: Projects
+      widget: object
+      fields:
+      - name: layout
+        label: Look
+        widget: select
+        options:
+        - rows
+        - feature
+      - name: image
+        label: Photo instead of the screenshot
+        widget: object
+        required: false
+        fields:
+        - name: src
+          label: Photo
+          widget: image
+          hint: 4:3 or wider
+          media_folder: ../../assets/projects
+          public_folder: ../../assets/projects
+        - name: alt
+          label: What the photo shows
+          hint: Empty if it is decoration
+          required: false
+      - name: heading
+        label: Label
+        required: false
+      - name: limit
+        label: How many projects
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - name: link
+        label: Link
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Link text
+        - name: href
+          label: Link
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: testimonials
+      label: Testimonials
+      widget: object
+      fields:
+      - name: heading
+        label: Label
+        required: false
+      - name: limit
+        label: How many
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - name: exclude
+        label: Leave out
+        widget: relation
+        collection: testimonials
+        value_field: '{{slug}}'
+        search_fields:
+        - name
+        - company
+        display_fields:
+        - name
+        required: false
+      - name: layout
+        label: Look
+        widget: select
+        options:
+        - list
+        - wall
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+    - name: posts
+      label: Posts
+      widget: object
+      fields:
+      - name: heading
+        label: Heading
+        required: false
+      - name: text
+        label: Text under the heading
+        widget: text
+        required: false
+      - name: limit
+        label: How many posts
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - name: filters
+        label: Topic links above the list
+        widget: boolean
+      - name: years
+        label: Group by year
+        widget: boolean
+      - name: paginate
+        label: One year per page
+        widget: boolean
+      - name: layout
+        label: Look
+        widget: select
+        options:
+        - list
+        - latest
+      - name: link
+        label: Link
+        widget: object
+        required: false
+        fields:
+        - name: label
+          label: Link text
+        - name: href
+          label: Link
+      - name: headingLevel
+        label: Heading level
+        widget: number
+        value_type: int
+        min: 1
+        max: 6
+        required: false
+        hint: Left empty, set by position
+  - name: body
+    label: Text
+    widget: markdown
+    required: false
+- name: projects
+  label: Projects
+  label_singular: Project
+  folder: src/content/projects
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  sortable_fields:
+  - date
+  - title
+  media_folder: ../../assets/projects
+  public_folder: ../../assets/projects
+  fields:
+  - name: title
+    label: Title
+  - name: text
+    label: What it is and what you did
+    widget: text
+  - name: result
+    label: What came of it
+    required: false
+  - name: status
+    label: Label
+    hint: Such as Client work or Workshop
+  - name: image
+    label: Image
+    widget: object
+    required: false
+    fields:
+    - name: src
+      label: Screenshot or photo
+      widget: image
+      hint: 4:3 or wider
+    - name: alt
+      label: What it shows
+      hint: Empty if it is only decoration
+      required: false
+  - name: link
+    label: Link to the work
+    widget: object
+    required: false
+    fields:
+    - name: label
+      label: Link text
+    - name: href
+      label: Link
+  - name: date
+    label: Finished on
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+- name: testimonials
+  label: Testimonials
+  label_singular: Testimonial
+  folder: src/content/testimonials
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{name}}'
+  identifier_field: name
+  sortable_fields:
+  - order
+  - name
+  media_folder: ../../assets
+  public_folder: ../../assets
+  fields:
+  - name: quote
+    label: What they said
+    widget: text
+  - name: name
+    label: Name
+  - name: role
+    label: Role
+    hint: Such as Head of Content
+  - name: company
+    label: Company
+    required: false
+  - name: project
+    label: Project
+    widget: relation
+    collection: projects
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    required: false
+  - name: photo
+    label: Photo
+    widget: object
+    required: false
+    fields:
+    - name: src
+      label: Photo
+      widget: image
+      hint: Square
+    - name: alt
+      label: Who it shows
+  - name: order
+    label: Order
+    widget: number
+    value_type: int
