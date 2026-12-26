@@ -5,6 +5,9 @@
 # Media: the folders start with / (from the repository root), so files next to the entries, such
 # as the templates, are not shown as media. public_folder is the path written into the file,
 # relative to the entry, which is what Astro needs to find and optimise the image.
+# Global uploads: the path in the file is relative too. It works because every entry sits two
+# folders below src/ (src/content/<collection>/<file>). Uploaded file names become lowercase with
+# dashes (no spaces).
 
 backend:
   name: github
@@ -12,7 +15,10 @@ backend:
   branch: main
 publish_mode: editorial_workflow
 media_folder: src/assets
-public_folder: /src/assets
+public_folder: ../../assets
+media_libraries:
+  all:
+    slugify_filename: true
 output:
   omit_empty_optional_fields: true
 collections:
