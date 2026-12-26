@@ -853,6 +853,7 @@ collections:
     - name: nav
       label: Nav
       hint: The main navigation links. Reorder, rename, or remove items to match your pages.
+      required: false
       widget: list
       fields:
       - name: label
@@ -908,6 +909,7 @@ collections:
       label: Social
       hint: Links to your profiles elsewhere, in the order you want them. Shown in the footer and told
         to search engines.
+      required: false
       widget: list
       fields:
       - name: label
@@ -1060,14 +1062,17 @@ collections:
         label: For label
         hint: Optional. A first question with a dropdown, asked before the others. Leave it empty, with
           forOptions empty, to hide it.
+        required: false
       - name: forOptions
         label: For options
         hint: The choices for forLabel. Leave the list empty to hide that question.
+        required: false
         widget: list
       - name: chooseLabel
         label: Choose label
         hint: The first, empty choice in the form's dropdowns, shown until one is picked. Screen readers
           read it too, so it cannot be left blank.
+        required: false
       - name: topicLabel
         label: Topic label
       - name: topicOptions
@@ -1075,6 +1080,7 @@ collections:
         hint: Choices for a topic dropdown on every form, when a contact-form section has no options of
           its own. A link with ?topic= and a choice's words, such as /contact/?topic=content-audit, preselects
           it. Leave the list empty to hide the field.
+        required: false
         widget: list
       - name: messageLabel
         label: Message label
