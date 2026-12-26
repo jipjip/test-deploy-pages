@@ -53,12 +53,15 @@ collections:
   - name: series
     label: Series
     required: false
+    hint: Groups posts into a numbered series. When a post has a next part, its end links to it. Leave
+      empty for a post on its own.
   - name: seriesPart
     label: Part
     widget: number
     value_type: int
     min: 1
     required: false
+    hint: 'This post''s place in the series: 1, 2, 3.'
   - name: question
     label: Question at the end
     widget: object
@@ -72,6 +75,8 @@ collections:
       label: Link text
     - name: linkHref
       label: Link
+    hint: 'A short call to action under the post: a heading, a line of text and a link, such as to your
+      contact page.'
   - name: draft
     label: Draft
     widget: boolean
@@ -121,12 +126,15 @@ collections:
   - name: series
     label: Series
     required: false
+    hint: Groups posts into a numbered series. When a post has a next part, its end links to it. Leave
+      empty for a post on its own.
   - name: seriesPart
     label: Part
     widget: number
     value_type: int
     min: 1
     required: false
+    hint: 'This post''s place in the series: 1, 2, 3.'
   - name: question
     label: Question at the end
     widget: object
@@ -140,6 +148,8 @@ collections:
       label: Link text
     - name: linkHref
       label: Link
+    hint: 'A short call to action under the post: a heading, a line of text and a link, such as to your
+      contact page.'
   - name: draft
     label: Draft
     widget: boolean
@@ -692,6 +702,7 @@ collections:
         max: 6
         required: false
         hint: Left empty, set by position
+    comment: The page is built from these sections, top to bottom. Each section starts with its type.
   - name: body
     label: Text
     widget: markdown
@@ -799,3 +810,403 @@ collections:
     label: Order
     widget: number
     value_type: int
+- name: settings
+  label: Settings
+  files:
+  - name: site
+    label: Site settings
+    file: src/content/settings/site.json
+    fields:
+    - name: $schema
+      widget: hidden
+    - name: name
+      label: Name
+      hint: Your name, or the name you work under. Shown in the header, the footer, the browser tab and
+        the structured data.
+    - name: description
+      label: Description
+      hint: A sentence or two on what you do and for whom. The description search engines show for pages
+        without their own, and the description of you as a person in the structured data.
+    - name: jobTitle
+      label: Job title
+      hint: Optional. What you do, in a few words, for search engines, e.g. "SEO content writer".
+      required: false
+    - name: knowsAbout
+      label: Knows about
+      hint: Optional. The subjects you know well, for search engines, e.g. "Technical SEO".
+      required: false
+      widget: list
+    - name: url
+      label: Url
+      hint: Your live address, such as https://example.com, with no slash at the end. Used for the sitemap,
+        the RSS feed, canonical links and sharing previews. A SITE_URL environment variable on your host
+        or in .env overrides it.
+    - name: phone
+      label: Phone
+      hint: Optional. Your phone number, written the way you want it read. Not shown on the site; given
+        to search engines in the structured data.
+      required: false
+    - name: email
+      label: Email
+      hint: Your email address. Shown on the 404 and the error page, given to search engines, and where
+        FormSubmit sends the contact form.
+    - name: nav
+      label: Nav
+      hint: The main navigation links. Reorder, rename, or remove items to match your pages.
+      widget: list
+      fields:
+      - name: label
+        label: Label
+        hint: The text shown in the menu.
+      - name: href
+        label: Href
+        hint: Where it goes. A path starting with / for a page on this site.
+    - name: navAction
+      label: Nav action
+      hint: Optional. One link at the end of the header, styled as a button, such as Contact.
+      required: false
+      widget: object
+      fields:
+      - name: label
+        label: Label
+        hint: The button's text.
+      - name: href
+        label: Href
+        hint: Where it goes, such as /contact.
+    - name: disclosures
+      label: Disclosures
+      hint: Optional. Lines to show at the foot of every page, each on its own line, such as a line your
+        professional body asks for. Leave the list out or empty to show none.
+      required: false
+      widget: list
+    - name: notice
+      label: Notice
+      hint: Optional. A one-line notice above the header on every page, such as being fully booked until
+        a date. Remove the whole field when there is nothing to say.
+      required: false
+      widget: object
+      fields:
+      - name: text
+        label: Text
+        hint: One short sentence.
+      - name: link
+        label: Link
+        required: false
+        widget: object
+        fields:
+        - name: label
+          label: Label
+        - name: href
+          label: Href
+          hint: A page on this site, such as /contact, or a full URL.
+      - name: until
+        label: Until
+        hint: The last day the notice shows, such as 2027-01-14. After that day it hides itself in the
+          browser, even before the site is rebuilt. Leave it out to show the notice until you remove it.
+        required: false
+    - name: social
+      label: Social
+      hint: Links to your profiles elsewhere, in the order you want them. Shown in the footer and told
+        to search engines.
+      widget: list
+      fields:
+      - name: label
+        label: Label
+        hint: The name shown, for example LinkedIn.
+      - name: href
+        label: Href
+        hint: The full address of your profile.
+    - name: ogImage
+      label: Og image
+      hint: The default image for social sharing previews, as a path inside public/, for example /og-image.jpg.
+        Make it 1200 by 630 pixels.
+    - name: ogImageAlt
+      label: Og image alt
+      hint: Alt text for the sharing image above.
+    - name: language
+      label: Language
+      hint: The site's language, for browsers, screen readers and search engines.
+      widget: object
+      fields:
+      - name: locale
+        label: Locale
+        hint: Two-letter language code, such as "en". Used for the page's lang attribute.
+      - name: region
+        label: Region
+        hint: Optional two-letter country code, such as "US". Added to the language for social media previews
+          (en_US).
+        required: false
+    - name: urls
+      label: Urls
+      hint: How the site's addresses are built. Set these once, before launch.
+      widget: object
+      fields:
+      - name: trailingSlash
+        label: Trailing slash
+        hint: '"always" builds /about/, "never" builds /about. Changes every address on the site: links
+          from elsewhere and search results to the old addresses stop working. Set it once, before launch.'
+        widget: select
+        options:
+        - always
+        - never
+      - name: blogPath
+        label: Blog path
+        hint: 'The address of your posts, such as "blog" for /blog/ or "writing" for /writing/. Lowercase
+          letters, digits and dashes. Changes the address of every post: links from elsewhere and search
+          results to the old addresses stop working, so set it once, before launch. Then update the links
+          you wrote yourself, such as the menu above: the build lists every one that no longer works.'
+    - name: form
+      label: Form
+      hint: Where the contact form sends messages. See the README, "Connecting the contact form".
+      widget: object
+      fields:
+      - name: provider
+        label: Provider
+        hint: 'The service that delivers the form. "none": the Send button stays disabled. formsubmit
+          sends to your email above. netlify only works on Netlify, cloudflare only on Cloudflare (switch
+          on its Worker in wrangler.jsonc), resend needs a server route.'
+        widget: select
+        options:
+        - none
+        - formspree
+        - formsubmit
+        - web3forms
+        - formcarry
+        - forminit
+        - netlify
+        - resend
+        - cloudflare
+        - custom
+      - name: key
+        label: Key
+        hint: 'What goes here depends on the provider: the Formspree form ID, the Web3Forms access key,
+          the Formcarry or Forminit form ID, or your endpoint''s full URL for custom. Leave it out for
+          none, formsubmit, netlify, resend and cloudflare.'
+        required: false
+    - name: search
+      label: Search
+      hint: What search engines and AI crawlers may do.
+      widget: object
+      fields:
+      - name: aiCrawlers
+        label: Ai crawlers
+        hint: '"block" asks GPTBot, Google-Extended and ClaudeBot to stay out (in robots.txt). "allow"
+          welcomes them like any other crawler. A request that well-behaved crawlers follow, not a hard
+          block.'
+        widget: select
+        options:
+        - allow
+        - block
+  - name: copy
+    label: Texts
+    file: src/content/copy/en.json
+    fields:
+    - name: $schema
+      widget: hidden
+    - name: skipLink
+      label: Skip link
+      hint: Screen-reader-only link at the very top of the page. Lets keyboard users skip straight to
+        the main content instead of tabbing through the header first.
+    - name: pageTitle
+      label: Page title
+      hint: 'The title in the browser tab and search results: {page} is the page, {site} your name.'
+    - name: emailPrompt
+      label: Email prompt
+      hint: A short line before your email address on the 404 and the error page.
+    - name: opensInNewTabLabel
+      label: Opens in new tab label
+      hint: Screen-reader-only text added after links that open in a new tab (your profiles, other sites).
+    - name: noticeLabel
+      label: Notice label
+      hint: The name screen readers give the notice bar at the top of every page (notice in site.json).
+    - name: header
+      label: Header
+      hint: Accessibility labels for the header's navigation and mobile menu button.
+      widget: object
+      fields:
+      - name: navLabel
+        label: Nav label
+      - name: openMenuLabel
+        label: Open menu label
+      - name: closeMenuLabel
+        label: Close menu label
+      - name: menuLabel
+        label: Menu label
+        hint: The name screen readers give the menu that opens on phones.
+    - name: form
+      label: Form
+      hint: Shared text used on every form field across the site (required marker, validation error).
+      widget: object
+      fields:
+      - name: requiredLabel
+        label: Required label
+      - name: invalidFieldMessage
+        label: Invalid field message
+      - name: honeypotLabel
+        label: Honeypot label
+        hint: The label of the hidden field that catches spam bots. People never see it.
+    - name: enquiryForm
+      label: Enquiry form
+      hint: Text for the contact form.
+      widget: object
+      fields:
+      - name: nameLabel
+        label: Name label
+      - name: emailLabel
+        label: Email label
+      - name: phoneLabel
+        label: Phone label
+      - name: forLabel
+        label: For label
+        hint: Optional. A first question with a dropdown, asked before the others. Leave it empty, with
+          forOptions empty, to hide it.
+      - name: forOptions
+        label: For options
+        hint: The choices for forLabel. Leave the list empty to hide that question.
+        widget: list
+      - name: chooseLabel
+        label: Choose label
+        hint: The first, empty choice in the form's dropdowns, shown until one is picked. Screen readers
+          read it too, so it cannot be left blank.
+      - name: topicLabel
+        label: Topic label
+      - name: topicOptions
+        label: Topic options
+        hint: Choices for a topic dropdown on every form, when a contact-form section has no options of
+          its own. A link with ?topic= and a choice's words, such as /contact/?topic=content-audit, preselects
+          it. Leave the list empty to hide the field.
+        widget: list
+      - name: messageLabel
+        label: Message label
+      - name: submitLabel
+        label: Submit label
+      - name: submittingLabel
+        label: Submitting label
+      - name: successHeading
+        label: Success heading
+        hint: Shown in place of the form once a message is sent.
+      - name: successMessage
+        label: Success message
+        hint: Below successHeading. Visitors without JavaScript see src/content/pages/thank-you.md instead,
+          so keep the two saying the same thing.
+      - name: sendAnotherLabel
+        label: Send another label
+        hint: The link under the thank-you that brings the form back.
+      - name: errorMessage
+        label: Error message
+        hint: Shown above the button when sending fails; the form stays filled in. Visitors without JavaScript
+          may see src/content/pages/thank-you-error.md instead.
+      - name: phoneValidationHint
+        label: Phone validation hint
+        hint: Shown when the phone number does not look like one.
+    - name: footer
+      label: Footer
+      hint: The footer.
+      widget: object
+      fields:
+      - name: navLabel
+        label: Nav label
+        hint: Screen-reader name of the list of profile links.
+      - name: legalLabel
+        label: Legal label
+        hint: Screen-reader name of the list of legal pages.
+      - name: rssLabel
+        label: Rss label
+        hint: The link to the RSS feed, after the profile links.
+    - name: blog
+      label: Blog
+      hint: 'The posts (the blog collection): the list, a topic''s page and a post''s links.'
+      widget: object
+      fields:
+      - name: backLabel
+        label: Back label
+        hint: The link from a post back to the list of posts, above its title.
+      - name: olderLabel
+        label: Older label
+        hint: Before the title of the older post, at the foot of a post.
+      - name: newerLabel
+        label: Newer label
+        hint: Before the title of the newer post, at the foot of a post.
+      - name: stepsLabel
+        label: Steps label
+        hint: The name of those two links for screen readers.
+      - name: allLabel
+        label: All label
+        hint: 'The first topic link above the list of posts: all of them.'
+      - name: filtersLabel
+        label: Filters label
+        hint: The name of the topic links above the list of posts, for screen readers.
+      - name: tagsLabel
+        label: Tags label
+        hint: The name of the topic links on a post, for screen readers.
+      - name: tagTitle
+        label: Tag title
+        hint: The heading of a topic's page. {tag} is the topic.
+      - name: emptyText
+        label: Empty text
+        hint: Shown in place of the list when there are no posts yet.
+      - name: readingTime
+        label: Reading time
+        hint: Beside a post's date. {minutes} is worked out from the length of the text.
+      - name: updatedLabel
+        label: Updated label
+        hint: Beside a post's date when the post has an update date.
+      - name: demoLabel
+        label: Demo label
+        hint: Beside a post's date when the post has a demo.
+      - name: onThisPageLabel
+        label: On this page label
+        hint: The heading of a post's list of sections.
+      - name: noteLabel
+        label: Note label
+        hint: Read out by screen readers before a sidenote; not shown.
+      - name: copyLabel
+        label: Copy label
+        hint: The button that copies a code example.
+      - name: copiedLabel
+        label: Copied label
+        hint: The button's text for a moment after copying.
+      - name: codeLabel
+        label: Code label
+        hint: The name of a code example for screen readers. {language} is the language, such as CSS.
+      - name: seriesLabel
+        label: Series label
+        hint: The heading above the next part of a series, at the end of a post.
+      - name: seriesPart
+        label: Series part
+        hint: Beside the next part of a series.
+      - name: relatedLabel
+        label: Related label
+        hint: The heading above posts on the same topics, at the end of a post.
+      - name: demoFrameLabel
+        label: Demo frame label
+        hint: The label above a demo inside a post.
+      - name: topicCount
+        label: Topic count
+        hint: Read by screen readers after a topic link's number, such as "3 posts". {count} is the number.
+      - name: demoShort
+        label: Demo short
+        hint: In a post's line in the list of posts, when the post has a demo.
+      - name: yearsLabel
+        label: Years label
+        hint: The name of the links between years, under the list of posts, when it shows one year per
+          page.
+      - name: yearTitle
+        label: Year title
+        hint: The title of a page with one year of posts. {year} is the year.
+    - name: projects
+      label: Projects
+      hint: The projects.
+      widget: object
+      fields:
+      - name: resultLabel
+        label: Result label
+        hint: Before what came of a project, in bold.
+    - name: testimonials
+      label: Testimonials
+      hint: The list of testimonials.
+      widget: object
+      fields:
+      - name: projectLabel
+        label: Project label
+        hint: Before the project a testimonial is about, in the margin.
