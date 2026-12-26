@@ -810,6 +810,47 @@ collections:
     label: Order
     widget: number
     value_type: int
+- name: legal
+  label: Legal pages
+  label_singular: Legal page
+  folder: src/content/legal
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  sortable_fields:
+  - order
+  - title
+  fields:
+  - name: metaTitle
+    label: Title in search results
+    required: false
+    comment: Meta data. metaTitle is optional, leave it out to use the title below instead.
+  - name: metaDescription
+    label: Description in search results
+    widget: text
+    required: false
+  - name: title
+    label: Title
+    hint: Also the link text in the footer.
+    comment: Page heading, also the link text in the footer.
+  - name: order
+    label: Order in the footer
+    widget: number
+    value_type: int
+    required: false
+    hint: Lowest first.
+    comment: The order of the links in the footer, lowest first.
+  - name: disclaimer
+    label: Warning above the text
+    widget: text
+    required: false
+    hint: Keep it until the text describes your own site and has been checked, then empty it.
+    comment: A short warning box shown above the body text. Keep it until the text below describes your
+      own site and has been checked, then delete the line.
+  - name: body
+    label: Text
+    widget: markdown
 - name: settings
   label: Settings
   files:
