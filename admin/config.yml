@@ -3,11 +3,10 @@
 # No YAML aliases, so Sveltia can edit this file in its own settings screen.
 # No defaults: the content schemas set them, so the CMS does not write them into every file.
 # Media: the folders start with / (from the repository root), so files next to the entries, such
-# as the templates, are not shown as media. public_folder is the path written into the file,
-# relative to the entry, which is what Astro needs to find and optimise the image.
-# Global uploads: Sveltia only accepts a public_folder starting with /, so a global image put in a
-# body text gets a /src/assets/ path; the build fixes that path (test). Uploaded file names become
-# lowercase with dashes (no spaces).
+# as the templates, are not shown as media.
+# Paths written into the files: /assets/... in body texts (src/lib/asset-paths-plugin.ts turns it
+# into the path Astro needs); relative paths (../../assets/...) in image fields, which Astro's
+# image() check needs. Uploaded file names become lowercase with dashes (no spaces).
 
 backend:
   name: github
@@ -15,7 +14,7 @@ backend:
   branch: main
 publish_mode: editorial_workflow
 media_folder: src/assets
-public_folder: /src/assets
+public_folder: /assets
 media_libraries:
   all:
     slugify_filename: true
@@ -96,7 +95,7 @@ collections:
     label: Text
     widget: markdown
   media_folder: /src/assets/images
-  public_folder: ../../assets/images
+  public_folder: /assets/images
 - name: posts-mdx
   label: Posts (MDX, with components)
   label_singular: Post
@@ -171,7 +170,7 @@ collections:
     label: Text
     widget: markdown
   media_folder: /src/assets/images
-  public_folder: ../../assets/images
+  public_folder: /assets/images
 - name: pages
   label: Pages
   label_singular: Page
@@ -865,7 +864,7 @@ collections:
     label: Text
     widget: markdown
   media_folder: /src/assets/images
-  public_folder: ../../assets/images
+  public_folder: /assets/images
 - name: settings
   label: Settings
   files:
