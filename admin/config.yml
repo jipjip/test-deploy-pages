@@ -2,6 +2,9 @@
 # Editorial workflow: drafts live on their own branch; only publishing changes main and deploys.
 # No YAML aliases, so Sveltia can edit this file in its own settings screen.
 # No defaults: the content schemas set them, so the CMS does not write them into every file.
+# Media: the folders start with / (from the repository root), so files next to the entries, such
+# as the templates, are not shown as media. public_folder is the path written into the file,
+# relative to the entry, which is what Astro needs to find and optimise the image.
 
 backend:
   name: github
@@ -86,6 +89,8 @@ collections:
   - name: body
     label: Text
     widget: markdown
+  media_folder: /src/assets/images
+  public_folder: ../../assets/images
 - name: posts-mdx
   label: Posts (MDX, with components)
   label_singular: Post
@@ -159,6 +164,8 @@ collections:
   - name: body
     label: Text
     widget: markdown
+  media_folder: /src/assets/images
+  public_folder: ../../assets/images
 - name: pages
   label: Pages
   label_singular: Page
@@ -168,7 +175,7 @@ collections:
   create: true
   slug: '{{slug}}'
   identifier_field: title
-  media_folder: ../../assets
+  media_folder: /src/assets
   public_folder: ../../assets
   fields:
   - name: title
@@ -331,7 +338,7 @@ collections:
           label: Logo
           widget: image
           hint: SVG or PNG
-          media_folder: ../../assets/logos
+          media_folder: /src/assets/logos
           public_folder: ../../assets/logos
         - name: alt
           label: Company or publication name
@@ -583,7 +590,7 @@ collections:
           label: Photo
           widget: image
           hint: 4:3 or wider
-          media_folder: ../../assets/projects
+          media_folder: /src/assets/projects
           public_folder: ../../assets/projects
         - name: alt
           label: What the photo shows
@@ -718,7 +725,7 @@ collections:
   sortable_fields:
   - date
   - title
-  media_folder: ../../assets/projects
+  media_folder: /src/assets/projects
   public_folder: ../../assets/projects
   fields:
   - name: title
@@ -771,7 +778,7 @@ collections:
   sortable_fields:
   - order
   - name
-  media_folder: ../../assets
+  media_folder: /src/assets
   public_folder: ../../assets
   fields:
   - name: quote
@@ -851,6 +858,8 @@ collections:
   - name: body
     label: Text
     widget: markdown
+  media_folder: /src/assets/images
+  public_folder: ../../assets/images
 - name: settings
   label: Settings
   files:
