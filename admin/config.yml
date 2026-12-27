@@ -234,6 +234,7 @@ collections:
         options:
         - start
         - center
+        required: false
       - name: heading
         label: Title
       - name: text
@@ -332,6 +333,7 @@ collections:
         options:
         - start
         - center
+        required: false
       - name: heading
         label: Label above the band
       - name: logos
@@ -482,6 +484,7 @@ collections:
         options:
         - list
         - band
+        required: false
       - name: heading
         label: Label
       - name: items
@@ -586,6 +589,7 @@ collections:
         options:
         - rows
         - feature
+        required: false
       - name: image
         label: Photo instead of the screenshot
         widget: object
@@ -657,6 +661,7 @@ collections:
         options:
         - list
         - wall
+        required: false
       - name: headingLevel
         label: Heading level
         widget: number
@@ -697,6 +702,7 @@ collections:
         options:
         - list
         - latest
+        required: false
       - name: link
         label: Link
         widget: object
@@ -822,6 +828,7 @@ collections:
     label: Order
     widget: number
     value_type: int
+    required: false
 - name: legal
   label: Legal pages
   label_singular: Legal page
@@ -1006,6 +1013,7 @@ collections:
         options:
         - always
         - never
+        required: false
       - name: blogPath
         label: Blog path
         hint: 'The address of your posts, such as "blog" for /blog/ or "writing" for /writing/. Lowercase
@@ -1034,6 +1042,7 @@ collections:
         - resend
         - cloudflare
         - custom
+        required: false
       - name: key
         label: Key
         hint: 'What goes here depends on the provider: the Formspree form ID, the Web3Forms access key,
@@ -1054,6 +1063,7 @@ collections:
         options:
         - allow
         - block
+        required: false
   - name: copy
     label: Texts
     file: src/content/copy/en.json
