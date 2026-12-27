@@ -221,7 +221,6 @@ collections:
   - name: sections
     label: Sections
     widget: list
-    required: false
     typeKey: type
     types:
     - name: page-head
@@ -721,6 +720,8 @@ collections:
         required: false
         hint: Left empty, set by position
     comment: The page is built from these sections, top to bottom. Each section starts with its type.
+    min: 1
+    hint: At least one section. A page without sections is not built.
   - name: body
     label: Text
     widget: markdown
@@ -872,6 +873,39 @@ collections:
     widget: markdown
   media_folder: /src/assets/images
   public_folder: /assets/images
+- name: system
+  label: System pages
+  label_singular: System page
+  folder: src/content/system
+  extension: md
+  format: frontmatter
+  create: false
+  delete: false
+  slug: '{{slug}}'
+  identifier_field: title
+  description: The 404 page and the thank-you pages after the contact form.
+  media_folder: /src/assets/images
+  public_folder: /assets/images
+  fields:
+  - name: title
+    label: Title
+  - name: homeLinkLabel
+    label: Button to the homepage
+    required: false
+    hint: Leave empty to hide the button.
+  - name: metaTitle
+    label: Title in search results
+    required: false
+  - name: metaDescription
+    label: Description in search results
+    widget: text
+    required: false
+  - name: noindex
+    label: Keep out of search results
+    widget: boolean
+  - name: body
+    label: Text
+    widget: markdown
 - name: settings
   label: Settings
   files:
