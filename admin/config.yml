@@ -254,13 +254,7 @@ collections:
                     label: Link
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: intro
             label: Intro
             widget: object
@@ -316,13 +310,7 @@ collections:
                 label: Words behind, if not the large line
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: proof
             label: Proof band
             widget: object
@@ -398,13 +386,7 @@ collections:
                 label: Words behind, if not the quote
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: ways-in
             label: Ways in
             widget: object
@@ -423,13 +405,7 @@ collections:
                 widget: text
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: faq
             label: Questions and answers
             widget: object
@@ -464,13 +440,7 @@ collections:
                     required: false
                 min: 1
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: strengths
             label: Strengths
             widget: object
@@ -494,13 +464,7 @@ collections:
                     label: One line about it
                 min: 1
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: call-to-action
             label: Call to action
             widget: object
@@ -520,13 +484,7 @@ collections:
                   - name: href
                     label: Link
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: contact-form
             label: Contact form
             widget: object
@@ -569,13 +527,7 @@ collections:
                 widget: list
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: projects
             label: Projects
             widget: object
@@ -619,13 +571,7 @@ collections:
                     label: Link
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: testimonials
             label: Testimonials
             widget: object
@@ -657,13 +603,7 @@ collections:
                   - wall
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
           - name: posts
             label: Posts
             widget: object
@@ -710,13 +650,7 @@ collections:
                     label: Link
                 required: false
               - name: headingLevel
-                label: Heading level
-                hint: Left empty, set by position
-                widget: number
-                value_type: int
-                min: 1
-                max: 6
-                required: false
+                widget: hidden
         min: 1
       - name: body
         label: Text
