@@ -1039,7 +1039,7 @@ collections:
             fields:
               - name: provider
                 label: Provider
-                hint: "The service that delivers the form. \"none\": the Send button stays disabled. formsubmit sends to your email above. netlify only works on Netlify, cloudflare only on Cloudflare (switch on its Worker in wrangler.jsonc), resend needs a server route."
+                hint: "The service that delivers the form. \"none\": the Send button stays disabled. formsubmit sends to your email above. netlify only works on Netlify, cloudflare only on Cloudflare (switch on its Worker in wrangler.jsonc)."
                 widget: select
                 options:
                   - none
@@ -1049,12 +1049,11 @@ collections:
                   - formcarry
                   - forminit
                   - netlify
-                  - resend
                   - cloudflare
                   - custom
               - name: key
                 label: Key
-                hint: "What goes here depends on the provider: the Formspree form ID, the Web3Forms access key, the Formcarry or Forminit form ID, or your endpoint's full URL for custom. Leave it out for none, formsubmit, netlify, resend and cloudflare."
+                hint: "What goes here depends on the provider: the Formspree form ID, the Web3Forms access key, the Formcarry or Forminit form ID, or your endpoint's full URL for custom. Leave it out for none, formsubmit, netlify and cloudflare."
                 required: false
           - name: search
             label: Search
