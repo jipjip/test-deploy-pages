@@ -868,7 +868,7 @@ collections:
             required: false
           - name: email
             label: Email
-            hint: Your email address. Shown on the 404 and the error page, given to search engines, and where FormSubmit sends the contact form.
+            hint: Your email address. Shown on the 404 and the error page, in the form's error message, and given to search engines.
           - name: nav
             label: Nav
             hint: The main navigation links. Reorder, rename, or remove items to match your pages.
@@ -973,12 +973,11 @@ collections:
             fields:
               - name: provider
                 label: Provider
-                hint: "The service that delivers the form. \"none\": the Send button stays disabled. formsubmit sends to your email above. netlify only works on Netlify, cloudflare only on Cloudflare (switch on its Worker in wrangler.jsonc)."
+                hint: "The service that delivers the form. \"none\": the Send button stays disabled. netlify only works on Netlify, cloudflare only on Cloudflare (switch on its Worker in wrangler.jsonc)."
                 widget: select
                 options:
                   - none
                   - formspree
-                  - formsubmit
                   - web3forms
                   - formcarry
                   - forminit
@@ -987,7 +986,7 @@ collections:
                   - custom
               - name: key
                 label: Key
-                hint: "What goes here depends on the provider: the Formspree form ID, the Web3Forms access key, the Formcarry or Forminit form ID, or your endpoint's full URL for custom. Leave it out for none, formsubmit, netlify and cloudflare."
+                hint: "What goes here depends on the provider: the Formspree form ID, the Web3Forms access key, the Formcarry or Forminit form ID, or your endpoint's full URL for custom. Leave it out for none, netlify and cloudflare."
                 required: false
           - name: search
             label: Search
@@ -1094,7 +1093,7 @@ collections:
                 hint: The link under the thank-you that brings the form back.
               - name: errorMessage
                 label: Error message
-                hint: "Shown above the button when sending fails; the form stays filled in. Visitors without JavaScript may see src/content/system/thank-you-error.md instead."
+                hint: "Shown above the button when sending fails; the form stays filled in. {email} becomes the email address from site.json, as a link. Visitors without JavaScript may see src/content/system/thank-you-error.md instead."
               - name: phoneValidationHint
                 label: Phone validation hint
                 hint: Shown when the phone number does not look like one.
