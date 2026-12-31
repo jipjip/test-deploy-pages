@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>Mara</title>
+<title>Mara Writes</title>
 <link>https://test-deploy.jipjip.com/blog/</link>
 <description>Mara Ellison, SEO content writer and consultant for software and developer-tool companies: articles, content audits and workshops, for search and AI answers.</description>
 <language>en</language>
@@ -10,6 +10,6 @@
 <item><title>JSON-LD for Writers: Article Markup Without the Jargon</title><link>https://test-deploy.jipjip.com/blog/json-ld-for-writers/</link><guid isPermaLink="true">https://test-deploy.jipjip.com/blog/json-ld-for-writers/</guid><description>Structured data sounds like a developer's job. The part that matters for articles fits in ten lines, and writers are the ones who know what goes in them.</description><pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate><category>Technical SEO</category><category>Structured data</category></item>
 <item><title>Titles and Meta Descriptions: What Search Shows, and What It Rewrites</title><link>https://test-deploy.jipjip.com/blog/titles-and-meta-descriptions/</link><guid isPermaLink="true">https://test-deploy.jipjip.com/blog/titles-and-meta-descriptions/</guid><description>Search engines rewrite a lot of what we write for them. Here is what usually survives, and how to write titles and descriptions worth keeping.</description><pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate><category>Technical SEO</category><category>Writing</category></item>
 <item><title>AEO in Plain Words: Writing to Be Cited in AI Answers</title><link>https://test-deploy.jipjip.com/blog/writing-for-ai-answers/</link><guid isPermaLink="true">https://test-deploy.jipjip.com/blog/writing-for-ai-answers/</guid><description>Answer engine optimisation, GEO, LLM visibility: the names change every month. The writing habits that get pages quoted do not.</description><pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate><category>AI answers</category><category>Writing</category></item>
-<item><title>A TESTING Content Refresh Checklist for SaaS Blogs</title><link>https://test-deploy.jipjip.com/blog/content-refresh-checklist/</link><guid isPermaLink="true">https://test-deploy.jipjip.com/blog/content-refresh-checklist/</guid><description>Old posts are often a blog's best asset. A refresh in an afternoon: what to check, what to cut, and when to leave a post alone.</description><pubDate>Mon, 20 Oct 2025 00:00:00 GMT</pubDate><category>Content strategy</category><category>Writing</category></item>
+<item><title>A WRITING Content Refresh Checklist for SaaS Blogs</title><link>https://test-deploy.jipjip.com/blog/content-refresh-checklist/</link><guid isPermaLink="true">https://test-deploy.jipjip.com/blog/content-refresh-checklist/</guid><description>Old posts are often a blog's best asset. A refresh in an afternoon: what to check, what to cut, and when to leave a post alone.</description><pubDate>Mon, 20 Oct 2025 00:00:00 GMT</pubDate><category>Content strategy</category><category>Writing</category></item>
 </channel>
 </rss>
